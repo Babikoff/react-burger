@@ -1,0 +1,42 @@
+graph TB
+    classDef rules fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#bf360c;
+    classDef hook fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20;
+    classDef page fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b;
+    classDef ui fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c;
+
+    subgraph ValidationCore ["Слой Правил Валидации (src/utils/validators.ts)"]
+        Regexes["Регулярные выражения:<br/>NAME_REGEX, EMAIL_REGEX,<br/>PWD_REGEX, PWD_REGEX_WITH_EMPTY_VALUES"]:::rules
+        GetValidatorsFn["<b>getValidators(allowEmptyPassword)</b><br/>Возвращает { name, email, password }<br/>с функциями .validator() и текстами .message"]:::rules
+        Regexes --> GetValidatorsFn
+    end
+
+    subgraph HookLayer ["Слой Логики Формы (src/hooks/use-form-with-validation.ts)"]
+        Hook["<b>useFormWithValidation(initialValues, allowEmptyPassword)</b><br/>• values: состояние полей ввода<br/>• errors: валидность каждого поля<br/>• isValid: валидность всей формы<br/>• handleChange: единый обработчик ввода"]:::hook
+    end
+
+    subgraph PagesLayer ["Слой Представления / Страницы (src/pages/auth-pages/...)"]
+        LoginPage["<b>LoginPage</b><br/>allowEmptyPassword: false"]:::page
+        RegisterPage["<b>RegisterPage</b><br/>allowEmptyPassword: false"]:::page
+        ForgotPasswordPage["<b>ForgotPasswordPage</b>"]:::page
+        ProfilePage["<b>Profile</b><br/>allowEmptyPassword: true"]:::page
+    end
+
+    subgraph UIComponents ["UI Компоненты (Библиотека компонентов)"]
+        Inputs["<b>EmailInput / PasswordInput / Input</b><br/>value={values.field}<br/>onChange={handleChange}<br/>errorText={validators.field.message}"]:::ui
+        SubmitBtn["<b>Button (submit)</b><br/>disabled={!isValid || isLoading}"]:::ui
+    end
+
+    %% Взаимосвязи
+    GetValidatorsFn -- "Импорт и инициализация валидаторов" --> Hook
+    GetValidatorsFn -- "Тексты сообщений об ошибках (.message)" --> LoginPage
+    GetValidatorsFn -- "Тексты сообщений об ошибках (.message)" --> RegisterPage
+    GetValidatorsFn -- "Валидация при предзаполнении профиля" --> ProfilePage
+
+    Hook -- "values, errors, isValid, handleChange" --> LoginPage
+    Hook -- "values, errors, isValid, handleChange" --> RegisterPage
+    Hook -- "values, errors, isValid, handleChange" --> ForgotPasswordPage
+
+    LoginPage --> Inputs
+    LoginPage --> SubmitBtn
+    RegisterPage --> Inputs
+    RegisterPage --> SubmitBtn

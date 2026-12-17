@@ -1,0 +1,27 @@
+sequenceDiagram
+    autonumber
+    actor User as Пользователь
+    participant Input as UI Input (EmailInput / PasswordInput)
+    participant Page as React Page (LoginPage / RegisterPage)
+    participant Hook as useFormWithValidation
+    participant Validator as getValidators (IValidator)
+    participant Button as UI Button (Submit)
+
+    User->>Input: Ввод символа (например в поле email)
+    Input->>Hook: Событие onChange -> вызов handleChange(event)
+    Note over Hook: Извлечение name='email' и value='...'
+    Hook->>Hook: Обновление values: { ...values, [name]: value }
+    Hook->>Validator: Вызов myValidators[name].validator(value)
+    Validator-->>Hook: Результат валидации (boolean)
+    Note over Hook: Обновление errors: { ...errors, [name]: boolean }
+    Note over Hook: Проверка всей формы: !Object.values(newErrors).some(x => !x)
+    Hook->>Hook: Обновление setIsValid(boolean)
+    Hook-->>Page: Возврат обновленных { values, errors, isValid }
+    Page->>Input: Передача актуального value и статуса валидности
+    alt Данные невалидны
+        Page->>Input: Отображение errorText (текст ошибки)
+        Page->>Button: disabled={true} (кнопка заблокирована)
+    else Все поля валидны
+        Page->>Input: Скрытие ошибки
+        Page->>Button: disabled={false} (кнопка активна для отправки)
+    end
