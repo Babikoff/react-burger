@@ -1,0 +1,31 @@
+graph TB
+    classDef root fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#b71c1c;
+    classDef slice fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20;
+    classDef api fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1;
+    classDef ws fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#e65100;
+
+    subgraph Store ["configureStore({ reducer: rootReducer, middleware })"]
+        RootStateNode["<b>RootState</b><br/>(Единое дерево состояния)"]:::root
+
+        subgraph ClientSlices ["Клиентские Слайсы (Синхронный UI-стейт)"]
+            BCS["<b>burgerConstructorSlice</b><br/>• bun<br/>• bunFillings<br/>• bunsPrice<br/>• fillingsTotalPrice"]:::slice
+            IS["<b>ingredientsSlice</b><br/>• selectedIngredient"]:::slice
+            US["<b>userSlice</b><br/>• user (IUser)<br/>• isAuthChecked<br/>• isLoading, error"]:::slice
+        end
+
+        subgraph ServerCache ["RTK Query APIs (Серверный кэш и запросы)"]
+            AuthApiNode["<b>authApi</b><br/>• endpoints: getUser, getIngredients, createOrder, ...<br/>• Middleware: кэширование & теги"]:::api
+            NonAuthApiNode["<b>nonAuthApi</b><br/>• endpoints: login, register, passwordReset, ...<br/>• Middleware: кэширование"]:::api
+        end
+
+        subgraph RealtimeData ["WebSocket API"]
+            WsApiNode["<b>wsApi</b><br/>• endpoints: getLiveOrders<br/>• Streaming Middleware"]:::ws
+        end
+    end
+
+    RootStateNode --> BCS
+    RootStateNode --> IS
+    RootStateNode --> US
+    RootStateNode --> AuthApiNode
+    RootStateNode --> NonAuthApiNode
+    RootStateNode --> WsApiNode

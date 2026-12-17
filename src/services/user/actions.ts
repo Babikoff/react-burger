@@ -1,7 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { authApi } from '@services/api';
-import { isTokenExists } from '@services/tokens';
+import { tokenExists } from '@services/tokens';
 
 import { setIsAuthChecked } from './userSlice';
 
@@ -9,7 +9,7 @@ export const checkUserAuth = createAsyncThunk(
   'user/checkUserAuth',
   async (_, { dispatch }) => {
     try {
-      if (isTokenExists()) {
+      if (tokenExists()) {
         console.log('Token exists. Called checkUserAuth');
         const response = await dispatch(
           authApi.endpoints.getUser.initiate(undefined, { forceRefetch: true })

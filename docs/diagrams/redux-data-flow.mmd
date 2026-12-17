@@ -1,0 +1,34 @@
+graph TD
+    %% Стилизация узлов
+    classDef ui fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b;
+    classDef action fill:#fff9c4,stroke:#fbc02d,stroke-width:2px,color:#f57f17;
+    classDef store fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#1b5e20;
+    classDef reducer fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c;
+
+    subgraph View ["Слой Представления (UI / React)"]
+        Component["React Компонент<br/>(например, BurgerConstructor)"]:::ui
+    end
+
+    subgraph DispatchPhase ["Диспетчеризация действия"]
+        HookDispatch["useAppDispatch()"]:::action
+        ActionObj["Plain Action Object<br/>{ type: 'burgerConstructor/add...', payload }"]:::action
+    end
+
+    subgraph ReduxStore ["Redux Store (Хранилище)"]
+        StoreCore[("RootStore<br/>Единый источник правды")]:::store
+        ReducerFunc["Slice Reducer<br/>(чистая функция с Immer)"]:::reducer
+    end
+
+    subgraph SelectPhase ["Чтение и реактивность"]
+        SelectorFunc["Селектор (createSelector)<br/>selectTotalPrice / selectIngredientCount"]:::action
+        HookSelector["useAppSelector(...)"]:::ui
+    end
+
+    %% Потоки данных (Unidirectional Data Flow)
+    Component -- "1. Событие (клик / dnd)" --> HookDispatch
+    HookDispatch -- "2. dispatch(action)" --> ActionObj
+    ActionObj -- "3. Передача в редьюсер" --> ReducerFunc
+    ReducerFunc -- "4. Иммутабельный расчет нового состояния" --> StoreCore
+    StoreCore -- "5. Уведомление подписчиков о новом стейте" --> SelectorFunc
+    SelectorFunc -- "6. Мемоизированные вычисления" --> HookSelector
+    HookSelector -- "7. Автоматический ререндер с новыми данными" --> Component

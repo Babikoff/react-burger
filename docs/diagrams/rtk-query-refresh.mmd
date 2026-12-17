@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    actor User as Пользователь / UI
+    participant Comp as React Component
+    participant Hook as useGetUserQuery() / Mutation
+    participant BaseQuery as baseQueryWithTokenRefresh
+    participant Backend as Backend API (Stellar Burgers)
+    participant Storage as localStorage
+
+    User->>Comp: Открытие защищенного раздела
+    Comp->>Hook: Вызов хука запроса данных
+    Hook->>BaseQuery: Передача { url, method, headers }
+    BaseQuery->>Storage: Чтение accessToken
+    Storage-->>BaseQuery: Возврат accessToken
+    BaseQuery->>Backend: HTTP Запрос с заголовком Authorization
+    
+    alt Токен действителен (200 OK)
+        Backend-->>BaseQuery: 200 OK (Данные пользователя)
+        BaseQuery-->>Hook: { data: userData }
+        Hook-->>Comp: Рендер интерфейса с данными
+    else Токен истек (401 / 403 JWT Expired)
+        Backend-->>BaseQuery: 401 Unauthorized / JWT Expired
+        Note over BaseQuery: Перехват 401 ошибки в fetchWithRefresh
+        BaseQuery->>Storage: Чтение refreshToken
+        Storage-->>BaseQuery: refreshToken
+        BaseQuery->>Backend: POST /auth/token (refreshToken)
+        Backend-->>BaseQuery: 200 OK (Новые accessToken и refreshToken)
+        BaseQuery->>Storage: Сохранение новых токенов в localStorage
+        Note over BaseQuery: Повтор исходного запроса с новым accessToken
+        BaseQuery->>Backend: HTTP Запрос с обновленным Authorization
+        Backend-->>BaseQuery: 200 OK (Данные пользователя)
+        BaseQuery-->>Hook: { data: userData }
+        Hook-->>Comp: Бесшовный рендер данных пользователя
+    end

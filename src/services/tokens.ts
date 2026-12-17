@@ -1,3 +1,3 @@
-export function isTokenExists(): boolean {
+export function tokenExists(): boolean {
   return !!localStorage.getItem('accessToken');
 }

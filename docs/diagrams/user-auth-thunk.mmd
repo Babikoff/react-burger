@@ -1,0 +1,23 @@
+flowchart TD
+    classDef startEnd fill:#eceff1,stroke:#455a64,stroke-width:2px;
+    classDef condition fill:#fff9c4,stroke:#fbc02d,stroke-width:2px;
+    classDef action fill:#e1f5fe,stroke:#0288d1,stroke-width:2px;
+    classDef success fill:#e8f5e9,stroke:#388e3c,stroke-width:2px;
+    classDef failure fill:#ffebee,stroke:#d32f2f,stroke-width:2px;
+
+    Start([Старт приложения: App.tsx]):::startEnd --> CheckHook[useEffect: dispatch checkUserAuth]:::action
+    CheckHook --> CheckToken{tokenExists?<br/>Есть ли токены в хранилище?}:::condition
+
+    CheckToken -- "Нет (Гость)" --> SkipFetch[Пропустить сетевой запрос]:::action
+    SkipFetch --> FinallyBlock[finally: dispatch setIsAuthChecked true]:::action
+
+    CheckToken -- "Да (Есть токен)" --> InitiateQuery[dispatch authApi.endpoints.getUser.initiate]:::action
+    InitiateQuery --> RequestResult{Успешно загружен профиль?}:::condition
+
+    RequestResult -- "Да (200 OK)" --> Matcher[extraReducers: userSlice.user = payload]:::success
+    RequestResult -- "Ошибка (Сеть / Невалиден)" --> LogError[Логирование ошибки в консоль]:::failure
+
+    Matcher --> FinallyBlock
+    LogError --> FinallyBlock
+
+    FinallyBlock --> ReadyState([isAuthChecked: true<br/>ProtectedRoute готов к безопасной навигации]):::startEnd

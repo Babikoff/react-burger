@@ -92,12 +92,12 @@ export const selectIngredientCount = createSelector(
     (state): IIngredient => state.burgerConstructorSlice.bun,
     (state, ingredient: IIngredient): IIngredient => ingredient,
   ],
-  (items, bun, ingredient) => {
+  (bunFillings, bun, ingredient) => {
     switch (ingredient.type) {
       case 'bun':
         return bun?._id === ingredient._id ? 2 : 0;
       default:
-        return items.filter((item) => item._id === ingredient._id).length;
+        return bunFillings.filter((item) => item._id === ingredient._id).length;
     }
   }
 );
