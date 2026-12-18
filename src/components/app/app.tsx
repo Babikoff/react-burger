@@ -30,6 +30,7 @@ export const App = (): JSX.Element => {
   useGetIngredientsQuery();
 
   const dispatch = useAppDispatch();
+
   useEffect(() => {
     dispatch(checkUserAuth());
     console.log('Called checkUserAuth');

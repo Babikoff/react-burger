@@ -1,0 +1,66 @@
+graph TD
+    classDef root fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#b71c1c;
+    classDef page fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b;
+    classDef container fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20;
+    classDef presentational fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#e65100;
+    classDef hook fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c;
+
+    subgraph RootLayer ["1. Корневой Слой (src/components/app)"]
+        App["<b>App.tsx</b><br/>• Маршрутизация (React Router)<br/>• Инициализация сессии (checkUserAuth)<br/>• Модальные окна (React Portal)"]:::root
+        AppHeader["<b>AppHeader</b><br/>Навигационная панель"]:::root
+    end
+
+    subgraph PagesLayer ["2. Слой Страниц (src/pages/...)"]
+        HomePage["<b>Home</b><br/>DndProvider, лэйаут конструктора"]:::page
+        FeedPage["<b>FeedPage</b><br/>Лента заказов"]:::page
+        ProfilePage["<b>ProfilePage</b><br/>Личный кабинет (маршруты)"]:::page
+        AuthPages["<b>AuthPages</b><br/>LoginPage, RegisterPage, etc."]:::page
+    end
+
+    subgraph ContainerLayer ["3. Слой Составных Блоков (src/components/...)"]
+        BurgerIngredients["<b>BurgerIngredients</b><br/>Табы категорий, скролл"]:::container
+        BurgerConstructor["<b>BurgerConstructor</b><br/>Зона Drop, сборка бургера"]:::container
+        FeedStat["<b>FeedStat</b><br/>Счетчики заказов"]:::container
+        Profile["<b>Profile / ProfileOrders</b><br/>Форма профиля / заказы"]:::container
+        ProtectedRoute["<b>ProtectedRoute</b><br/>Защита маршрутов"]:::container
+    end
+
+    subgraph PresentationalLayer ["4. Презентационные Компоненты"]
+        IngredientsGroup["<b>IngredientsGroup</b>"]:::presentational
+        IngredientBox["<b>IngredientBox</b> (Drag)"]:::presentational
+        IngredientDetails["<b>IngredientDetails</b>"]:::presentational
+        OrderBox["<b>OrderBox</b>"]:::presentational
+        Modal["<b>Modal & ModalOverlay</b>"]:::presentational
+    end
+
+    subgraph HooksLayer ["5. Кастомные Хуки (src/hooks/...)"]
+        ReduxHooks["<b>useAppDispatch / useAppSelector</b>"]:::hook
+        FormHook["<b>useFormWithValidation</b>"]:::hook
+    end
+
+    %% Связи сверху вниз
+    App --> AppHeader
+    App --> HomePage
+    App --> FeedPage
+    App --> ProtectedRoute
+    ProtectedRoute --> ProfilePage
+    App --> AuthPages
+
+    HomePage --> BurgerIngredients
+    HomePage --> BurgerConstructor
+
+    BurgerIngredients --> IngredientsGroup
+    IngredientsGroup --> IngredientBox
+    BurgerConstructor --> Modal
+    App --> Modal
+    Modal --> IngredientDetails
+
+    FeedPage --> FeedStat
+    ProfilePage --> Profile
+
+    %% Связи с хуками
+    BurgerConstructor -.-> ReduxHooks
+    BurgerIngredients -.-> ReduxHooks
+    AuthPages -.-> FormHook
+    Profile -.-> ReduxHooks
+    Profile -.-> FormHook

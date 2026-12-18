@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor User as Пользователь
+    participant Page as Главная страница (Home)
+    participant Link as Карточка ингредиента (Link state)
+    participant Router as React Router v7 (App.tsx)
+    participant Modal as Modal (React Portal)
+    participant DetailPage as Страница IngredientDetailsPage
+
+    Note over User,Page: Сценарий А: Клик по карточке в каталоге бургера
+    User->>Link: Клик на карточку булки / соуса
+    Link->>Router: Навигация на /ingredients/:id с state: { backgroundLocation: '/' }
+    Note over Router: Обнаружен location.state.backgroundLocation!
+    Router->>Page: Фоновый рендер Home (страница не перезагружается)
+    Router->>Modal: Поверх фонового экрана открывается модальное окно
+    Modal->>User: Отображение IngredientDetails без потери собранного бургера
+
+    User->>Modal: Клик на крестик / Escape / Оверлей
+    Modal->>Router: navigate(-1) (возврат назад в истории)
+    Router->>Page: Закрытие модалки, фоновая страница остается на месте
+
+    Note over User,DetailPage: Сценарий Б: Открытие по прямой ссылке / Обновление страницы (F5)
+    User->>Router: Запрос URL /ingredients/:id (backgroundLocation отсутствует)
+    Router->>DetailPage: Рендер полноценного экрана IngredientDetailsPage
+    DetailPage->>User: Отображение страницы ингредиента на весь экран
