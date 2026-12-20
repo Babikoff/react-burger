@@ -10,7 +10,7 @@ import {
 import {
   burgerConstructorReducer,
   initialState,
-  addIngrediednt,
+  addIngredient,
   moveBunFilling,
   removeBunFilling,
   clearAll,
@@ -24,9 +24,9 @@ describe('burgerConstructorSlice', () => {
     expect(result).toEqual(initialState);
   });
 
-  describe('Тесты добавления ингредиентов (addIngrediednt)', () => {
+  describe('Тесты добавления ингредиентов (addIngredient)', () => {
     it('Первое добавление булки', () => {
-      const action = addIngrediednt(testBun1);
+      const action = addIngredient(testBun1);
       const result = burgerConstructorReducer({ ...initialState }, action);
       expect(result.bun).toMatchObject(testBun1);
       expect(result.bunFillings.length).toBe(0);
@@ -35,13 +35,13 @@ describe('burgerConstructorSlice', () => {
     it('Замена булки', () => {
       // Установим начальное тестовое состояние с учётом добавления одной булки
       const stateWithBun = { ...initialState, bun: testBun1 };
-      const action = addIngrediednt(testBun2);
+      const action = addIngredient(testBun2);
       const result = burgerConstructorReducer({ ...stateWithBun }, action);
       expect(result.bun).toMatchObject(testBun2);
     });
 
     it('Добавление двух ингредиентов', () => {
-      const action1 = addIngrediednt(testBunFilling1);
+      const action1 = addIngredient(testBunFilling1);
       const result1 = burgerConstructorReducer({ ...initialState }, action1);
       expect(result1.bunFillings.length).toBe(1);
       expect(result1.bunFillings[0]).toMatchObject(testBunFilling1);
@@ -52,7 +52,7 @@ describe('burgerConstructorSlice', () => {
         bunFillings: [testBunFilling1],
       };
 
-      const action2 = addIngrediednt(testBunFilling2);
+      const action2 = addIngredient(testBunFilling2);
       const result2 = burgerConstructorReducer({ ...stateWithBunFilling1 }, action2);
       expect(result2.bunFillings.length).toBe(2);
       expect(result2.bunFillings[0]).toMatchObject(testBunFilling1);
@@ -140,10 +140,10 @@ describe('burgerConstructorSlice', () => {
     });
 
     it('Проверка правильности подсчёта цены бургера (selectTotalPrice)', () => {
-      const action1 = addIngrediednt(testBun1);
+      const action1 = addIngredient(testBun1);
       const result1 = burgerConstructorReducer(undefined, action1);
 
-      const action2 = addIngrediednt(testBunFilling1);
+      const action2 = addIngredient(testBunFilling1);
       const result2 = burgerConstructorReducer({ ...result1 }, action2);
 
       // Проверяем счётчик булок

@@ -10,7 +10,7 @@ const modalRoot = document.getElementById('modal')!;
 
 interface IModalProps {
   header: string;
-  closeModal: () => void;
+  closeModal: () => void | undefined;
   isClosable?: boolean;
   children: React.ReactNode;
 }
@@ -30,7 +30,9 @@ function Modal({
 
   function handleEscKey(this: Document, event: KeyboardEvent): void {
     event.stopPropagation();
-    if (event.key === 'Escape' && isClosable) closeModal();
+    if (event.key === 'Escape' && isClosable && closeModal) {
+      closeModal();
+    }
   }
 
   return ReactDOM.createPortal(

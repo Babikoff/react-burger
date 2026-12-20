@@ -60,9 +60,9 @@ interface IBaseQueryArgs {
 //   3) Тип ошибки (ISerializableRestApiError).
 // Функция должна вернуть объект с полем `data` (успех) или `error` (ошибка).
 const baseNonAuthQuery: BaseQueryFn<
-  IBaseQueryArgs,
-  NonAuthResponse,
-  ISerializableRestApiError
+  IBaseQueryArgs, // Тип аргументов запроса
+  NonAuthResponse, // Тип успешного ответа
+  ISerializableRestApiError // Тип ошибки
 > = async (args) => {
   const { url, method = 'GET', body } = args;
   const headers: Record<string, string> = {
@@ -102,9 +102,9 @@ const baseNonAuthQuery: BaseQueryFn<
 //   3) Тип ошибки (ISerializableRestApiError).
 // Функция должна вернуть объект с полем `data` (успех) или `error` (ошибка).
 const baseQueryWithTokenRefresh: BaseQueryFn<
-  IBaseQueryArgs,
-  AuthResponse,
-  ISerializableRestApiError
+  IBaseQueryArgs, // Тип аргументов запроса
+  AuthResponse, // Тип успешного
+  ISerializableRestApiError // Тип ошибки
 > = async (args) => {
   const { url, method = 'GET', body } = args;
   const headers: Record<string, string> = {

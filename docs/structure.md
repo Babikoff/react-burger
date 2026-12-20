@@ -169,7 +169,7 @@ export function useFormWithValidation(initialValues, allowEmptyPassword);
 
 ### 3. Библиотечные хуки: React DnD
 * **`useDrag`** ([`src/components/burger-ingredients/ingredient-box/ingredient-box.tsx:18`](../src/components/burger-ingredients/ingredient-box/ingredient-box.tsx#L18)): делает карточку ингредиента перетаскиваемой.
-* **`useDrop`** ([`src/components/burger-constructor/burger-constructor.tsx:50`](../src/components/burger-constructor/burger-constructor.tsx#L50)): превращает конструктор в зону сброса (Drop Target) и диспатчит экшен `addIngrediednt(item)` при броске.
+* **`useDrop`** ([`src/components/burger-constructor/burger-constructor.tsx:50`](../src/components/burger-constructor/burger-constructor.tsx#L50)): превращает конструктор в зону сброса (Drop Target) и диспатчит экшен `addIngredient(item)` при броске.
 
 ---
 

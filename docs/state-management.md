@@ -37,7 +37,7 @@
 
 ### Пошаговый сценарий потока данных:
 1. **Пользователь совершает действие (UI View):** например, перетаскивает ингредиент в конструктор бургера.
-2. **Отправка события (Dispatch):** компонент вызывает `const dispatch = useAppDispatch()` и передает объект действия (Action) `dispatch(addIngrediednt(item))`.
+2. **Отправка события (Dispatch):** компонент вызывает `const dispatch = useAppDispatch()` и передает объект действия (Action) `dispatch(addIngredient(item))`.
 3. **Обработка редюсером (Reducer):** чистая функция-редьюсер слайса перехватывает экшен и обновляет состояние внутри Redux Store.
 4. **Оповещение подписчиков (Store):** хранилище уведомляет компоненты о том, что состояние изменилось.
 5. **Выборка данных (Selectors):** хук `useAppSelector(selectTotalPrice)` достает актуальные данные. Если значение изменилось, компонент безопасно перерисовывается.
@@ -139,7 +139,7 @@ export const useAppSelector = useSelector.withTypes<RootState>();
 
 ### Ссылки на код в проекте:
 * Определение слайса конструктора: [`src/services/burgerConstructorSlice.ts:28`](../src/services/burgerConstructorSlice.ts#L28)
-* Редьюсер с функцией `prepare` (`addIngrediednt`): [`src/services/burgerConstructorSlice.ts:32-45`](../src/services/burgerConstructorSlice.ts#L32)
+* Редьюсер с функцией `prepare` (`addIngredient`): [`src/services/burgerConstructorSlice.ts:32-45`](../src/services/burgerConstructorSlice.ts#L32)
 * Логика Drag-and-Drop пересортировки (`moveBunFilling`): [`src/services/burgerConstructorSlice.ts:58-71`](../src/services/burgerConstructorSlice.ts#L58)
 
 ### Пример из проекта (`src/services/burgerConstructorSlice.ts`):
@@ -149,7 +149,7 @@ const burgerConstructorSlice = createSlice({
   initialState,
   reducers: {
     // Редьюсер с подготовкой полезной нагрузки (prepare callback)
-    addIngrediednt: {
+    addIngredient: {
       reducer: (state, action: PayloadAction<IIngredient>) => {
         if (action.payload.type === 'bun') {
           state.bun = action.payload;
@@ -172,7 +172,7 @@ const burgerConstructorSlice = createSlice({
   },
 });
 
-export const { addIngrediednt, removeBunFilling, clearAll, moveBunFilling } =
+export const { addIngredient, removeBunFilling, clearAll, moveBunFilling } =
   burgerConstructorSlice.actions;
 ```
 

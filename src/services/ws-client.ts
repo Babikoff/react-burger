@@ -1,11 +1,11 @@
 /**
- * WebSocketClient — переиспользуемый класс для управления WebSocket-соединениями
- * с поддержкой переподключения и обновления токена.
- *
- * Предоставляет колбэки onMessage, onError, onConnectionChange,
- * которые можно переопределять для каждого эндпоинта.
+ * IWebSocketClientConfig - определяет параметры, необходимые для создания класса WebSocketClient.
+ * То есть, для того, чтобы пользоваться классом WebSocketClient, вы должны в своём коде создать методы
+ * 1) Педоставляющий действующий JWT-токен tokenGetter()
+ * 2) Обновляющий JWT-токен tokenRefresher()
+ * Создать струкутуру, которая имплементирует IWebSocketClientConfig и установить на них соответсвующие указатели
+ * данной структуры.
  */
-
 export interface IWebSocketClientConfig {
   /** URL WebSocket-сервера (без токена в query-параметрах) */
   url: string;
@@ -22,6 +22,13 @@ export interface IWebSocketClientConfig {
   reconnectPeriod?: number;
 }
 
+/**
+ * WebSocketClient - переиспользуемый класс для управления WebSocket-соединениями
+ * с поддержкой переподключения и обновления токена.
+ *
+ * Предоставляет колбэки onMessage, onError, onConnectionChange,
+ * которые можно переопределять для каждого эндпоинта.
+ */
 export class WebSocketClient {
   private socket: WebSocket | null = null;
   private readonly url: string;

@@ -66,6 +66,7 @@ function createWsEndpoint(
           // Прим. все обработчики событий в queryFn должны вызывать resolve,
           // чтобы компонент получил обновления статусов.
 
+          // Обработчик входящего потока данных
           wsClient.onMessage = (data: unknown): void => {
             const msg = data as IOrdersMessage;
             console.log('onMessage1:', data, new Date());
@@ -75,7 +76,7 @@ function createWsEndpoint(
             }
           };
 
-          // Если соединение сразу прервалось — сообщаем об ошибке
+          // Обработчик входящих ошибок
           wsClient.onError = (_event: Event, message?: string): void => {
             resolve({
               error: {
@@ -86,6 +87,7 @@ function createWsEndpoint(
             });
           };
 
+          // Обработчик сообщения об устаревании токена
           if (needAccessToken) {
             wsClient.onCheckIfTokenExpiredMessage = (message: unknown): boolean => {
               return message === 'Invalid or missing token';

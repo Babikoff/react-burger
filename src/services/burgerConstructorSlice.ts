@@ -29,7 +29,7 @@ const burgerConstructorSlice = createSlice({
   name: 'burgerConstructorSlice',
   initialState,
   reducers: {
-    addIngrediednt: {
+    addIngredient: {
       reducer: (state, action: PayloadAction<IIngredient>) => {
         if (action.payload.type === 'bun') {
           state.bun = action.payload;
@@ -72,7 +72,7 @@ const burgerConstructorSlice = createSlice({
   },
 });
 
-export const { addIngrediednt, removeBunFilling, clearAll, moveBunFilling } =
+export const { addIngredient, removeBunFilling, clearAll, moveBunFilling } =
   burgerConstructorSlice.actions;
 
 // Мемоизированный селектор для TotalPrice
@@ -94,9 +94,9 @@ export const selectIngredientCount = createSelector(
   ],
   (bunFillings, bun, ingredient) => {
     switch (ingredient.type) {
-      case 'bun':
+      case 'bun': // Если это булка, то проверяем она ли задейстована и если да, то возвращаем 2.
         return bun?._id === ingredient._id ? 2 : 0;
-      default:
+      default: // Если внутренний ингредиент, то считаем количество его вхождений в список.
         return bunFillings.filter((item) => item._id === ingredient._id).length;
     }
   }

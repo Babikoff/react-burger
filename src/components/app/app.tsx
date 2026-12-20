@@ -48,6 +48,8 @@ export const App = (): JSX.Element => {
   return (
     <>
       <AppHeader />
+      {/* Если backgroundLocation передан, роутер рендерит текущую фоновую страницу (Home, FeedPage и т.п.),
+      а поверх нее — отдельный маршрут с модалкой!       */}
       <Routes location={backgroundLocation || location}>
         <Route path="/" element={<Home />} />
         <Route

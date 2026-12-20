@@ -13,7 +13,7 @@ import NewOrderDetails from '@/components/order/new-order-details-card/new-order
 import { useAppDispatch, useAppSelector } from '@hooks/hooks';
 import { useCreateOrderMutation } from '@services/api';
 import {
-  addIngrediednt,
+  addIngredient,
   removeBunFilling,
   clearAll,
   moveBunFilling,
@@ -64,7 +64,7 @@ export const BurgerConstructor = (): JSX.Element => {
     accept: DndItemTypes.Ingredient,
     drop(item) {
       const { ingredient } = item;
-      dispatch(addIngrediednt(ingredient));
+      dispatch(addIngredient(ingredient));
     },
     collect: (monitor) => ({
       isDraggingNewIngredient: monitor.isOver() && monitor.canDrop(),
@@ -103,6 +103,7 @@ export const BurgerConstructor = (): JSX.Element => {
         ...selectedBunFillings.map((filling) => filling._id),
         selectedBun!._id,
       ]);
+
       if (response.data) {
         setOrderNumber(response.data);
         setIsOrderCardOpen(true);
@@ -138,6 +139,7 @@ export const BurgerConstructor = (): JSX.Element => {
   );
 
   // Мемоизируем HOC
+  // (WithDragShiftConstructorElement - обёртка для элемента, позволяющая двигать его вверх-вниз).
   const WithDragShiftConstructorElement = useMemo(
     () =>
       withDragShift(ConstructorElement, DndItemTypes.ConstructorItem, handleItemMove),
