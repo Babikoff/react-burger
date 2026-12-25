@@ -19,7 +19,7 @@
 
 **Описание структуры проекта (страницы, компоненты и т.п.)** [`docs/structure.md`](./docs/structure.md)
 
-**Описание системы управления состоянием (Sliece-ы, RTK Query, reducers, selectors и т.п.)** [`docs/state-management.md`](./docs/state-management.md)
+**Описание системы управления состоянием (Slice-ы, RTK Query, reducers, selectors и т.п.)** [`docs/state-management.md`](./docs/state-management.md)
 
 **Описание кода и логики валидации данных** [`docs/validation.md`](./docs/validation.md)
 
